@@ -223,3 +223,21 @@ Terms the ADRs introduce, not yet in docs/glossary.md. Meanings are as proposed;
 - **`P-017`**: participant code format in P-008 collides with the ADR numbering P-NNN.
 - **trigger**: manifest entry (P-002) versus router event handling (P-004).
 - **stage-gate pack**: used by P-010, defined nowhere (see G-8).
+
+## Recommended order of acceptance
+
+A recommendation only; the owner decides. The A-severity items in Contradictions need edits to the ADR texts before or at acceptance of the ADRs they name; this cell does not edit them.
+
+1. **P-011 approval ledger.** It defines "accepted", which the glossary and every module's input rule rely on, and all ten other ADRs name it as a touch point. Settle C-1, C-5 and C-6 (status edits, kinds, entry id, waiver) here.
+2. **P-001 artifact identity.** Every other ADR relies on IDs, types and front-matter. It points back to P-011 for acceptance (C-1), so the two are best taken in one sitting.
+3. **P-003 gate and validator interface.** Each gate in P-002, P-005, P-008, P-009, P-010 and P-011 is a validator. Its open question (does `blueprint.yaml` take globs) and C-10, C-11, C-12 should be answered before more validator rules are accepted.
+4. **P-002 module manifest.** Needs the types of P-001 and the validator contract of P-003. Its open points on the single pin and on FP-FRAME-09 decide C-2, C-3 and C-4, so P-005, P-006 and P-007 are aligned to it afterwards.
+5. **P-005 stage model and gates.** Needs the ledger, identity and manifest. The build gate it defines is the main protection against building before the idea is validated, and it settles C-3, C-5, C-8 and C-16.
+6. **P-004 triggers and events.** Events are defined by ledger entries and stage exits, so it follows P-011 and P-005. Settles C-7 and C-14.
+7. **P-006 repo topology and sync.** Needed when the first product repo is created. It must agree with the pin and activation decided under P-002 and P-005 (C-2).
+8. **P-008 privacy and PII.** Logically independent, but it must be accepted before any real interview data is handled; phases 0 and 1 handle none. It uses the validator contract of P-003.
+9. **P-007 free-tier budget.** Nothing depends on it, and its `cost` block must follow the manifest schema chosen under P-002 (C-4). Accept before enabling more modules than the first few.
+10. **P-010 review and separation of duties.** Needs the ledger (waivers), validators and identity; only P-009 depends on it. Needed before the first cell that can touch a risky path.
+11. **P-009 acceptance proxies for knowledge cells.** Last: it depends on P-001 (classes versus types, G-9), P-003 (generated file, C-12) and P-010 (review trigger, C-13).
+
+P-011, P-001 and P-002 each name the others as unresolved, so the owner may prefer to take steps 1, 2 and 4 as one decision session; that is an option, not part of the recommendation.

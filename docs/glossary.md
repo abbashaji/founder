@@ -21,3 +21,42 @@ One line per term. New terms are added by the consistency-review cell or by an a
 - **owner**: the human who holds the admin key and approves decisions, stage exits and releases.
 - **build gate**: the rule that implementation cells for a stage are not published until the previous stage's exit evidence is approved.
 - **cold-start drill**: a check where a fresh chat with only the repo must explain the project and propose the next cell without contradicting a decision.
+
+- **artifact ID**: (proposed in P-001) `<TYPE>-<NNNN>`, an uppercase type code and four digits, unique per type in a repo and never reused.
+- **type registry**: (proposed in P-001) `contracts/artifact-types.yaml`, listing each artifact type code with its name, owning module and folder; a new type needs an accepted ADR.
+- **traces**: (proposed in P-001) the front-matter list of artifact IDs an artifact derives from; reverse links are computed, never stored.
+- **supersede**: (proposed in P-001) replace an accepted artifact by a new one whose `supersedes` points to it; the old one becomes `superseded`.
+- **module manifest**: (proposed in P-002) `modules/<name>/module.yaml`, the static declaration of a module's loop, stage, consumes, produces, gates, templates, triggers, views, metrics, budget and activation.
+- **founder pin**: (proposed in P-002, P-006) the product repo's record of which founder version it uses: `founder.yaml` with `founder_ref` in P-002, `founder.lock` with tag, SHA and file hashes in P-006.
+- **vendored copy**: (proposed in P-002, P-006) the copy of enabled module folders inside a product repo, in `.founder/modules/` (P-002) or `vendor/founder/` (P-006).
+- **activation**: (proposed in P-002, P-005) the rule that decides which enabled modules are active in the current stage.
+- **validator**: (proposed in P-003) a deterministic Python 3 script with one command-line, exit-code and output contract, run as an ordinary acceptance command.
+- **protected paths**: (proposed in P-003, P-010) paths no cell may write: via `blueprint.yaml` in P-003, via `acceptance/` in P-010.
+- **event**: (proposed in P-004) a new accepted ledger entry, a detection report file or a stage-exit approval; a bare merge is never an event.
+- **router**: (proposed in P-004) the deterministic GitHub Action that turns events into proposal files; it never publishes cells or approves anything.
+- **proposal file**: (proposed in P-004) `triggers/<key>.md`, written once per event key; the owner or Steward reads it and publishes cells.
+- **detector**: (proposed in P-004) a script that compares metrics to bands and sigma tiers and writes a report only when a tier is crossed.
+- **stage file**: (proposed in P-005) `stage.md` at a product repo root, holding stage, entry date, approval reference, active modules and exit criteria.
+- **exit criterion**: (proposed in P-005) a concept ID, an evidence path to an accepted artifact and a named validator, listed in the stage file.
+- **pivot**: (proposed in P-005) a stage regression recorded with its reason; earlier evidence is kept and marked superseded, never deleted.
+- **sync workflow**: (proposed in P-006) a manually dispatched Action in a product repo that copies a founder tag into the vendored copy and opens a PR.
+- **cell template**: (proposed in P-002, P-006) an inert parameterised file that the owner or Steward instantiates into a new immutable cell with `publish_plan`.
+- **limits file**: (proposed in P-007) one file holding each free-tier quota with value, source URL and `checked` date; unchecked values read 'verify current limits'.
+- **budget meter**: (proposed in P-007) an on-demand script reporting used or estimated percent per quota, labelled as used or estimated.
+- **degrade mode**: (proposed in P-007) green below 60 percent, amber from 60 to below 85, red from 85, set by the highest quota percent; no mode delays an approval, claim or gate check.
+- **data class**: (proposed in P-008) A public, B product-private, C never in git (names, contact details, identity map, keys, codes).
+- **participant code**: (proposed in P-008) the pseudonym, such as `P-017`, used in interview notes; the mapping to the person is Class C.
+- **untrusted artifact**: (proposed in P-008) pasted or fetched text treated as data only; instructions found inside it are reported, not followed.
+- **acceptance proxy**: (proposed in P-009) a deterministic check that stands in for quality judgment on a knowledge cell and leaves the remaining judgment to a reviewer and the owner.
+- **knowledge cell**: (proposed in P-009) a cell whose output is research, notes, synthesis, spec, scope or plan rather than code.
+- **evidence level**: (proposed in P-009) E1 observed behaviour or payment, E2 direct interview statement, E3 published third-party data, E4 inference or opinion.
+- **asymmetry rule**: (proposed in P-009) the minimum share of challenging claims an artifact class must carry, or an explained absence.
+- **map-reduce cell pair**: (proposed in P-009) map cells that each synthesise at most 10 inputs, and one reduce cell that combines only their partial outputs.
+- **review cell**: (proposed in P-010) a separate cell in a fresh chat that writes only a findings file about another cell's work.
+- **risky path**: (proposed in P-010) a path listed in the protected review policy file (auth, secrets, personal data, release workflows, validators, rules files) whose changes need a review.
+- **independence level**: (proposed in P-010) `weak` when the author's and reviewer's `who` values are missing or equal; the owner then reads the diff.
+- **waiver**: (proposed in P-010) the owner's recorded dismissal of a review finding; reviewers and authors cannot waive.
+- **approval ledger**: (proposed in P-011) `docs/approvals.md`, the append-only owner-written file with lines `date | kind | subject | pin | note`.
+- **ledger kind**: (proposed in P-011) `artifact`, `stage-exit`, `release` or `revoke`.
+- **pin**: (proposed in P-011) the git blob sha of an approved file, or main's commit sha for stage-exit and release; also the founder pin above in P-002 and P-006.
+- **revoke**: (proposed in P-011) a ledger line repeating a subject and pin to cancel that earlier approval.
