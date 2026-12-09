@@ -147,3 +147,79 @@ IDs exist in every case below; the description attached to them does not match t
   - SD-DEPLOY-14 (gate register), SD-DEPLOY-16 (validator messages name the approval route; P-003's output format has no such field), SD-DEPLOY-25 and -26 (connector allowlist, kit version marker; P-006 versions founder, not the kit).
   - SD-TEST-14 and SD-TEST-13 to -18 (human-run evals, task corpus) have no corpus or result format.
   - FP-IDEA-26 and SD-DEPLOY-30 name free substitutes that no ADR describes.
+
+## Terms
+
+Terms the ADRs introduce, not yet in docs/glossary.md. Meanings are as proposed; none is accepted. Terms with more than one meaning are listed under Collisions.
+
+| Term | ADR | Meaning as proposed |
+|---|---|---|
+| artifact ID | P-001 | `<TYPE>-<NNNN>`, unique per type per repo, never reused |
+| type code, type registry | P-001 | uppercase code per artifact type, listed in `contracts/artifact-types.yaml` with owner and folder |
+| number reservation | P-001 | rule limiting which cell may take the next number of a type |
+| `traces` | P-001 | front-matter list of IDs an artifact derives from; reverse links are computed |
+| supersede | P-001 | a new artifact replaces an accepted one via `supersedes`; the old one becomes `superseded` |
+| immutability | P-001 | an accepted artifact's body and fields (except `status`) are frozen |
+| module manifest (`module.yaml`) | P-002 | static file declaring a module's loop, stage, consumes, produces, gates, templates, triggers, views, metrics, budget, activation |
+| loop (outer, inner, cross) | P-002 | which lifecycle a module belongs to |
+| `founder.yaml`, `founder_ref` | P-002 | product-repo file pinning one founder commit and listing enabled modules |
+| vendored copy | P-002, P-006 | copy of enabled module folders inside a product repo (`.founder/modules/` or `vendor/founder/`) |
+| activation | P-002, P-005 | rule deciding when an enabled module is active in a stage |
+| declared budget | P-002 | per-module resource estimate, not enforcement |
+| validator | P-003 | deterministic script obeying one command line, exit-code and output contract |
+| finding, `RULE-ID` | P-003 | one output line `path:line: RULE-ID: message` |
+| fixtures, contract test | P-003 | `pass/` and `fail/` sets with `expected.txt`, run by `tests/contract/run.py` |
+| `--online` check | P-003 | network check allowed only in a scheduled report workflow, never in a merge gate |
+| protected paths | P-003, P-010 | paths cells never write; P-003 sets them in `blueprint.yaml`, P-010 uses `acceptance/` |
+| event | P-004 | a new accepted ledger entry, a detection report file or a stage-exit approval; a bare merge is never one |
+| router | P-004 | deterministic Action that turns events into proposal files |
+| event key | P-004 | artifact ID plus content hash plus target stage, for idempotency |
+| proposal file | P-004 | `triggers/<key>.md`, the only thing a trigger may write besides issues and notifications |
+| detector, band, sigma tier | P-004 | script comparing metrics to bands and writing a report when a tier is crossed |
+| stage file (`stage.md`) | P-005 | product-repo file holding stage, entry date, approval, modules and exit criteria |
+| exit criterion | P-005 | concept ID plus evidence path plus named validator |
+| pivot, regression | P-005 | return to an earlier stage; evidence kept and marked superseded |
+| founder tag, `founder.lock` | P-006 | semantic version tag of the founder repo; product-repo lock with tag, SHA, modules, file hashes |
+| sync workflow | P-006 | manually dispatched Action that copies a tag into `vendor/founder/` and opens a PR |
+| copy cell | P-006 | published cell that copies a snapshot of one module into a product repo |
+| cell template | P-006, P-002 | inert parameterised file the owner or Steward instantiates into a cell |
+| migration cell, compatibility shim | P-006 | upgrade helpers shipped with a major release |
+| `contract_version` | P-006 | per-module version of its artifact contracts |
+| quota, limits file | P-007 | each free-tier limit with value, source URL and `checked` date |
+| `cost` block | P-007 | per-module declaration of requests, minutes and chats; summed against 50 percent of each quota |
+| budget meter | P-007 | on-demand script reporting used or estimated percent per quota |
+| degrade mode (green, amber, red) | P-007 | behaviour set by the highest quota percent: below 60, 60 to below 85, 85 and above |
+| data class A, B, C | P-008 | public; product-private; never in git |
+| participant code, identity map | P-008 | pseudonym such as `P-017`; the Class C mapping to the real person |
+| pseudonymisation | P-008 | notes use only the participant code |
+| untrusted artifact | P-008 | pasted or fetched text treated as data, never as instructions |
+| acceptance proxy | P-009 | deterministic check standing in for quality judgment on a knowledge cell |
+| knowledge cell | P-009 | cell producing research, notes, synthesis, spec, scope or plan rather than code |
+| evidence level E1 to E4 | P-009 | observed behaviour; direct statement; published third-party data; inference |
+| claim line, `K-n`, `S-n` | P-009 | tagged claim with supports, challenges or neutral, citing source IDs |
+| asymmetry rule | P-009 | minimum share of challenging claims per artifact class |
+| derived counts | P-009 | supports, challenges and neutral totals computed by a validator |
+| map cell, reduce cell | P-009 | split of a corpus into partial syntheses and one combining cell |
+| review cell | P-010 | separate-chat cell that writes only a findings file for another cell's work |
+| risky path | P-010 | path in the protected policy file that requires a review |
+| independence, `weak` | P-010 | declared difference between `author_who` and `reviewer_who`; weak when missing or equal |
+| severity blocker, major, minor | P-010 | finding levels |
+| review round, `reviewed_at` | P-010 | numbered review of a given commit |
+| waiver | P-010 | owner-only dismissal of a finding recorded in the ledger |
+| approval ledger (`docs/approvals.md`) | P-011 | append-only, owner-written file of approvals |
+| ledger kind | P-011 | `artifact`, `stage-exit`, `release` or `revoke` |
+| pin | P-011 | blob sha of an approved file, or main's commit sha for stage-exit and release |
+| revoke | P-011 | ledger line cancelling an earlier approval |
+
+### Collisions
+- **pin**: P-002 and coverage FP-FRAME-09 (repo pin to one founder commit); P-006 (`founder.lock`); P-011 (sha in a ledger line).
+- **ledger**: P-011 approval ledger; P-007 "optional ledger writes (heartbeats, telemetry, view counts)", which means Worker writes.
+- **version**: `schema_version` (P-001), type `major` and module `version` (P-002), `contract_version` and repo tag (P-006).
+- **proposal**: ADR proposal in `docs/adr/proposed/`; `triggers/<key>.md` (P-004); "draft" in P-002.
+- **review**: `REV` artifact (P-001) versus findings file `R-C-NNN-K` (P-010).
+- **plan** and **intent**: module, stage, P-009 artifact class, build plan (SD-BUILD-03), `INT` intent (P-001), "plan intent" (P-005).
+- **evidence**: `EVD` type (P-001), levels E1 to E4 (P-009), `evidence` path in a criterion (P-005).
+- **template**: manifest `templates` (P-002) versus cell templates (P-006).
+- **`P-017`**: participant code format in P-008 collides with the ADR numbering P-NNN.
+- **trigger**: manifest entry (P-002) versus router event handling (P-004).
+- **stage-gate pack**: used by P-010, defined nowhere (see G-8).
