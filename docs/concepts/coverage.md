@@ -182,3 +182,85 @@ Every concept ID of the two catalogues, mapped to the one module that will own i
 | SD-BUILD-27 | capacity | Concurrency bounded by reviewers |
 | SD-BUILD-28 | metrics | Cell concurrency against rework |
 | SD-BUILD-29 | metrics | Merged cells per person |
+| SD-TEST-01 | test | Acceptance commands in every cell |
+| SD-TEST-02 | test | Independent verification cell |
+| SD-TEST-03 | test | Acceptance wrappers that fail non-zero |
+| SD-TEST-04 | test | Rules file section of healthy commands |
+| SD-TEST-05 | test | Measurable acceptance |
+| SD-TEST-06 | test | Test-first cells |
+| SD-TEST-07 | gap | Chats have no browser; free substitute is a manual owner check |
+| SD-TEST-08 | test | Done means acceptance green |
+| SD-TEST-09 | test | Protected paths for tests and validators |
+| SD-TEST-10 | test | CI logs on the pull request |
+| SD-TEST-11 | metrics | CI results from git |
+| SD-TEST-12 | metrics | Review time and change failure rate |
+| SD-TEST-13 | test | Eval cells run by humans in chats |
+| SD-TEST-14 | gap | No model API in CI; free substitute is scheduled human-run evals |
+| SD-TEST-15 | test | Task corpus in repo |
+| SD-TEST-16 | test | Manual eval gate by the owner |
+| SD-TEST-17 | test | Regression task from incident |
+| SD-TEST-18 | metrics | Tracked eval pass-rate list in repo |
+| SD-TEST-19 | metrics | Regressions caught in CI versus production |
+| SD-DEPLOY-01 | deploy | Independent reviewer cells |
+| SD-DEPLOY-02 | deploy | Review template applied uniformly |
+| SD-DEPLOY-03 | deploy | Owner reads ranked findings |
+| SD-DEPLOY-04 | gap | Managed review service is paid; free substitute is chat reviewers |
+| SD-DEPLOY-05 | deploy | Review policy file |
+| SD-DEPLOY-06 | deploy | Owner approval stays the gate |
+| SD-DEPLOY-07 | deploy | Follow-up fix cells |
+| SD-DEPLOY-08 | deploy | Rules updated on second occurrence |
+| SD-DEPLOY-09 | deploy | Monthly tuning cell |
+| SD-DEPLOY-10 | deploy | Separate reviewer chat |
+| SD-DEPLOY-11 | metrics | Git data on first review |
+| SD-DEPLOY-12 | metrics | Pull request history and incidents |
+| SD-DEPLOY-13 | gap | Pause-for-approval hook unavailable; free substitute is human-triggered release workflow |
+| SD-DEPLOY-14 | deploy | Gate register |
+| SD-DEPLOY-15 | deploy | Protected and owner-controlled files |
+| SD-DEPLOY-16 | deploy | Validator messages name the approval route |
+| SD-DEPLOY-17 | deploy | Human-triggered release workflow |
+| SD-DEPLOY-18 | deploy | Workflow logs with timestamps |
+| SD-DEPLOY-19 | deploy | No agent access to production or secrets |
+| SD-DEPLOY-20 | gap | Not applicable to chat cells; no prompts exist to pre-approve |
+| SD-DEPLOY-21 | deploy | Owner-only protected files |
+| SD-DEPLOY-22 | deploy | Ephemeral CI runners; chats have no shell |
+| SD-DEPLOY-23 | gap | Not applicable to chat cells; no sandbox to fail open |
+| SD-DEPLOY-24 | deploy | Secrets never reach chats |
+| SD-DEPLOY-25 | deploy | Single allowlisted connector |
+| SD-DEPLOY-26 | deploy | Kit version marker check |
+| SD-DEPLOY-27 | deploy | Tailor per data class |
+| SD-DEPLOY-28 | metrics | Waiting time from workflow logs |
+| SD-DEPLOY-29 | metrics | Violations reaching production from incident tracker |
+| SD-DEPLOY-30 | gap | No model API in CI; free substitute is judgment steps as cells |
+| SD-DEPLOY-31 | deploy | Deterministic triage script |
+| SD-DEPLOY-32 | deploy | Cells already arrive as PRs through branch protection |
+| SD-DEPLOY-33 | deploy | No credentials in chats |
+| SD-DEPLOY-34 | deploy | Human-triggered workflows |
+| SD-DEPLOY-35 | deploy | Dev free, staging middle, production human |
+| SD-DEPLOY-36 | deploy | Rehearsal cell in staging |
+| SD-DEPLOY-37 | deploy | Core deploy rule of the system |
+| SD-DEPLOY-38 | metrics | Triage share from CI logs |
+| SD-DEPLOY-39 | metrics | Deployment metrics from CI |
+| SD-MAINTAIN-01 | maintain | Replace waiting with triggers |
+| SD-MAINTAIN-02 | gap | No person-free agent invocation; free substitute is trigger prepares work, human starts chat |
+| SD-MAINTAIN-03 | maintain | Incident intent artifact |
+| SD-MAINTAIN-04 | maintain | Deterministic check or reviewer cell |
+| SD-MAINTAIN-05 | maintain | Script with rolling baseline |
+| SD-MAINTAIN-06 | maintain | Starter metric choice |
+| SD-MAINTAIN-07 | maintain | Detection script |
+| SD-MAINTAIN-08 | maintain | Bands configuration file |
+| SD-MAINTAIN-09 | maintain | Approved runbook list |
+| SD-MAINTAIN-10 | maintain | Actions cron trigger |
+| SD-MAINTAIN-11 | gap | Unattended stateless run unavailable; free substitute is human starts the chat |
+| SD-MAINTAIN-12 | maintain | Diagnosis cell |
+| SD-MAINTAIN-13 | maintain | Owner triage queue |
+| SD-MAINTAIN-14 | maintain | Band tuning cell |
+| SD-MAINTAIN-15 | test | Regression task added per shipped fix |
+| SD-MAINTAIN-16 | maintain | Version-controlled config |
+| SD-MAINTAIN-17 | metrics | Script logs of breach to queue time |
+| SD-MAINTAIN-18 | metrics | Incident tracker fix and repeat rates |
+| SD-MAINTAIN-19 | maintain | Example runbooks |
+| SD-MAINTAIN-20 | gap | No Claude Tag (paid); free substitute is notification plus prepared cell |
+| SD-MAINTAIN-21 | maintain | Incident log file |
+| SD-MAINTAIN-22 | maintain | Lessons file |
+| SD-MAINTAIN-23 | maintain | Triage cell |
+| SD-MAINTAIN-24 | deploy | Owner approval for risky cells |
