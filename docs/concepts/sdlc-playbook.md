@@ -96,3 +96,66 @@ One row per distinct concept of *The AI-Native SDLC Playbook* (54 pages), in our
 | SD-TEST-17 | Each production incident becomes a permanent eval | p.35 | step | Regression task from incident | F |
 | SD-TEST-18 | Eval pass rate and incident-to-eval time | p.35 | leading-metric | Tracked list in repo | F |
 | SD-TEST-19 | Regressions caught in CI versus found in production | p.35 | lagging-metric | Incident tracker | F |
+| SD-DEPLOY-01 | The agent both gives and receives pull request reviews | p.37 | play | Independent reviewer cells | P |
+| SD-DEPLOY-02 | Same review passes on every PR, findings ranked by severity | p.37 | shift | Review template applied uniformly | F |
+| SD-DEPLOY-03 | Human attention moves to intent and risk | p.37 | shift | Owner reads ranked findings | F |
+| SD-DEPLOY-04 | Review runs as managed service or in own CI | p.37-38 | config | Managed service is paid; free chat reviewers instead | X |
+| SD-DEPLOY-05 | Review policy file: passes, severity, what to skip | p.38-39 | artifact | Review policy file | F |
+| SD-DEPLOY-06 | Findings alone neither approve nor block; protection does | p.38 | governance-control | Owner approval stays the gate | F |
+| SD-DEPLOY-07 | Review comments are addressed by tagging the agent | p.38 | step | Follow-up fix cells | P |
+| SD-DEPLOY-08 | Repeated review findings feed the rules file | p.38 | step | Rules updated on second occurrence | F |
+| SD-DEPLOY-09 | Tune the review setup monthly | p.38 | step | Monthly tuning cell | F |
+| SD-DEPLOY-10 | The author agent cannot approve its own work | p.39 | governance-control | Separate reviewer chat | P |
+| SD-DEPLOY-11 | Time to first review; comments resolved without human edit | p.39 | leading-metric | Git data | F |
+| SD-DEPLOY-12 | Defects caught before merge versus escaping to production | p.39 | lagging-metric | Pull request history and incidents | F |
+| SD-DEPLOY-13 | A hook can ask: pause until a named person approves | p.40 | governance-control | Human release authorisation step | X |
+| SD-DEPLOY-14 | List the approval gates that must survive automation | p.40 | step | Gate register | F |
+| SD-DEPLOY-15 | Team hooks live in the repo, non-negotiable ones in managed settings | p.40 | config | Protected and owner-controlled files | P |
+| SD-DEPLOY-16 | A block explains itself and names the route to approval | p.40 | step | Validator messages | F |
+| SD-DEPLOY-17 | Production deploy requires a named release authorisation | p.41 | config | Human-triggered release workflow | P |
+| SD-DEPLOY-18 | Gate decisions are logged with timestamps | p.41 | governance-control | Workflow logs | P |
+| SD-DEPLOY-19 | Deny reads of secrets and arbitrary network tools | p.42-43 | config | No agent access to production or secrets | P |
+| SD-DEPLOY-20 | Pre-approve the safe inner loop to avoid prompt fatigue | p.42-43 | config | Not applicable to chat cells | X |
+| SD-DEPLOY-21 | Lock permission rules so nobody can widen them | p.42-43 | config | Owner-only protected files | P |
+| SD-DEPLOY-22 | OS-level sandbox with domain allowlist | p.42-43 | config | CI runners are ephemeral; chats have no shell | P |
+| SD-DEPLOY-23 | Sandbox fails closed, no unsandboxed retry | p.43 | config | Not applicable to chat cells | X |
+| SD-DEPLOY-24 | Deny credential files and strip secret variables | p.42-43 | config | Secrets never reach chats | P |
+| SD-DEPLOY-25 | Only managed hooks, tool servers and plugin sources load | p.43 | config | Single allowlisted connector | P |
+| SD-DEPLOY-26 | Refuse to start below an approved version floor | p.43 | config | Kit version marker check | P |
+| SD-DEPLOY-27 | The example is a starting point; each deny trades capability | p.43 | step | Tailor per data class | F |
+| SD-DEPLOY-28 | Waiting time at each approval gate | p.44 | leading-metric | Workflow logs | F |
+| SD-DEPLOY-29 | Gate violations that reached production | p.44 | lagging-metric | Incident tracker | F |
+| SD-DEPLOY-30 | Run the agent non-interactively in the pipeline for judgment steps | p.44-45 | play | No model API in CI; judgment steps become cells | X |
+| SD-DEPLOY-31 | Start with read-only pipeline steps such as build triage | p.45 | step | Deterministic triage script | P |
+| SD-DEPLOY-32 | Agent writes arrive as PRs through branch protection | p.45 | governance-control | Cells already work this way | F |
+| SD-DEPLOY-33 | Agent jobs hold no standing production credentials | p.45-46 | governance-control | No credentials in chats | F |
+| SD-DEPLOY-34 | Deploy, status and rollback exposed as scoped tools | p.45 | step | Human-triggered workflows | P |
+| SD-DEPLOY-35 | Autonomy is tiered by environment | p.45 | governance-control | Dev free, staging middle, production human | P |
+| SD-DEPLOY-36 | Rollback is the most rehearsed path in the pipeline | p.45 | step | Rehearsal cell in staging | P |
+| SD-DEPLOY-37 | The agent acts up to the production gate, never past it | p.46 | governance-control | Core deploy rule of the system | F |
+| SD-DEPLOY-38 | Share of pipeline failures triaged without paging | p.46 | leading-metric | CI logs | P |
+| SD-DEPLOY-39 | Standard delivery performance measures | p.46 | lagging-metric | Deployment metrics from CI | P |
+| SD-MAINTAIN-01 | Old maintenance is reactive and waits on a person | p.48 | shift | Replace waiting with triggers | F |
+| SD-MAINTAIN-02 | A trigger invokes the agent with no person in the path | p.48 | shift | Trigger prepares work; a human starts the chat | X |
+| SD-MAINTAIN-03 | Findings re-enter the pipeline as intent | p.48 | play | Incident intent artifact | F |
+| SD-MAINTAIN-04 | Headless stages use an independent confidence gate | p.48 | governance-control | Deterministic check or reviewer cell | P |
+| SD-MAINTAIN-05 | Detection stays deterministic with no model | p.49 | governance-control | Script with rolling baseline | F |
+| SD-MAINTAIN-06 | Begin with one metric that has a stable baseline | p.49 | step | Starter metric choice | F |
+| SD-MAINTAIN-07 | Rolling mean and deviation with run rules catch drift | p.49 | step | Detection script | F |
+| SD-MAINTAIN-08 | Tiers: log at one sigma, diagnose at two, act at three | p.49-50 | config | Bands configuration file | F |
+| SD-MAINTAIN-09 | Agent acts only via pull request or pre-approved runbook | p.49-50 | governance-control | Approved runbook list | P |
+| SD-MAINTAIN-10 | Trigger layer: scheduled workflow, webhook or cron | p.50 | step | Actions cron | P |
+| SD-MAINTAIN-11 | Stateless non-interactive run needs no one to start it | p.50 | step | Unavailable; a human starts the chat | X |
+| SD-MAINTAIN-12 | The agent writes its diagnosis as intent | p.50 | step | Diagnosis cell | P |
+| SD-MAINTAIN-13 | Owner triages queue: fix now, schedule or dismiss | p.50 | step | Owner triage | F |
+| SD-MAINTAIN-14 | Dismissals tune the bands to cut noise | p.50 | step | Band tuning cell | F |
+| SD-MAINTAIN-15 | A shipped fix adds an eval for the incident | p.50 | step | Regression task | F |
+| SD-MAINTAIN-16 | Tier boundaries live in config; runbooks pre-approved | p.50 | governance-control | Version-controlled config | F |
+| SD-MAINTAIN-17 | Time from band breach to triage queue | p.51 | leading-metric | Script logs | F |
+| SD-MAINTAIN-18 | Findings that become fixes; repeat incidents fall | p.51 | lagging-metric | Incident tracker | F |
+| SD-MAINTAIN-19 | Worked cases: flaky test, 5xx rollback, cycle-time drift | p.51 | step | Example runbooks | P |
+| SD-MAINTAIN-20 | Agent as first responder in the incident channel | p.52 | play | Notification plus prepared cell; no Claude Tag | X |
+| SD-MAINTAIN-21 | The channel conversation is the audit trail | p.52 | governance-control | Incident log file | P |
+| SD-MAINTAIN-22 | Verify the metric is back at baseline; write the lesson | p.52 | step | Lessons file | F |
+| SD-MAINTAIN-23 | Tagged tickets are triaged: small fix as PR, large as intent | p.52 | step | Triage cell | P |
+| SD-MAINTAIN-24 | Human review reserved for regulated and critical code | p.6 | governance-control | Owner approval for risky cells | F |
