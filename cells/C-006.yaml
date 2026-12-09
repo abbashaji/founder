@@ -1,0 +1,25 @@
+id: C-006
+title: ADR proposal P-003 gate and validator interface
+priority: 5
+goal: |
+  Question: how does a module enforce its gate with the engine we have? Decide: the validator command-line contract (inputs, exit codes, output of at most 30 lines), implementation language and runtime available on the free GitHub runner, determinism rules (when network access such as link checking is allowed), how validators run as ordinary cell acceptance commands, where validators live, how a cell is prevented from weakening the validator that checks it (hint: protected paths and owners are set by the owner), fixtures and contract tests, and the Actions-minutes cost. Write ONE record following docs/adr/TEMPLATE.md. Engine facts are in docs/architecture.md. Do not edit any other file. Cite at least one concept ID and one constraint from docs/charter.md.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/adr/TEMPLATE.md
+allowed_paths:
+  - docs/adr/proposed/P-003-gate-validator-interface.md
+outputs:
+  - docs/adr/proposed/P-003-gate-validator-interface.md
+acceptance:
+  - cmd: |
+      f=docs/adr/proposed/P-003-gate-validator-interface.md
+      test -f $f && grep -q '^Status: proposed' $f && grep -q '^Supersedes:' $f && grep -q '^## Context' $f && grep -q '^## Options' $f && grep -q '^## Decision' $f && grep -q '^## Consequences' $f && grep -q '^## Open points' $f
+  - cmd: |
+      f=docs/adr/proposed/P-003-gate-validator-interface.md
+      n=$(wc -w < $f); test $n -ge 250 && test $n -le 1000 && ! grep -Eqi 'TBD|TODO' $f && grep -Eq '(FP|SD)-[A-Z]+-[0-9]{2}' $f

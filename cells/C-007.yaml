@@ -1,0 +1,25 @@
+id: C-007
+title: ADR proposal P-004 triggers and events
+priority: 5
+goal: |
+  Question: how does an accepted artifact start the next stage when no model can be invoked automatically and publish_plan is owner or Steward only? Decide the trigger semantics: what counts as an event; where the router runs (GitHub Action on push to main, or the Worker); idempotency; what a trigger may create (a proposal file, an issue, a notification) versus what needs a human or a Steward to publish; the option of a later additive kernel change (an authenticated publish route usable by Actions) and its risks; the cost of each option in free-tier requests and Actions minutes; how detection scripts for the Maintain loop (bands, sigma tiers) fit. Write ONE record following docs/adr/TEMPLATE.md. Engine facts are in docs/architecture.md. Do not edit any other file. Cite at least one concept ID and one constraint from docs/charter.md.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/adr/TEMPLATE.md
+allowed_paths:
+  - docs/adr/proposed/P-004-triggers-events.md
+outputs:
+  - docs/adr/proposed/P-004-triggers-events.md
+acceptance:
+  - cmd: |
+      f=docs/adr/proposed/P-004-triggers-events.md
+      test -f $f && grep -q '^Status: proposed' $f && grep -q '^Supersedes:' $f && grep -q '^## Context' $f && grep -q '^## Options' $f && grep -q '^## Decision' $f && grep -q '^## Consequences' $f && grep -q '^## Open points' $f
+  - cmd: |
+      f=docs/adr/proposed/P-004-triggers-events.md
+      n=$(wc -w < $f); test $n -ge 250 && test $n -le 1000 && ! grep -Eqi 'TBD|TODO' $f && grep -Eq '(FP|SD)-[A-Z]+-[0-9]{2}' $f

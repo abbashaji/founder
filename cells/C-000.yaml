@@ -1,0 +1,45 @@
+id: C-000
+title: Genesis docs - charter, architecture, glossary, continue guide
+type: skeleton
+priority: 10
+lease_minutes: 30
+goal: |
+  You are the first cell of the 'founder' project. Write the durable memory that every later stateless chat relies on. Plain Markdown, terse, no filler, no marketing tone.
+  PROJECT: 'founder' is a modular companion system that takes a startup from idea to scale and covers every concept of two Anthropic playbooks: The Founder's Playbook (Idea, MVP, Launch, Scale) and The AI-Native SDLC Playbook (Plan, Design, Build, Test, Deploy, Maintain). It runs on the Blueprint Panel engine (repo abbashaji/panel, left untouched): stateless chats claim cells through the kit connector and GitHub is the only database.
+  HARD CONSTRAINTS (state them in docs/charter.md): infrastructure is 100 percent free; AI workers are free claude.ai chats in teammates' browsers (no API, no Claude Code, no Cowork, no Claude Tag); chats are stateless and context-limited so all state lives in git; humans start every chat; free-tier limits are real (Cloudflare Workers, KV, Durable Objects daily quotas; GitHub Actions minutes) so every design must state its budget. Do not write numeric quotas: say 'verify current limits'.
+  DECISIONS ALREADY TAKEN (record each with its reason in docs/owner/decisions.draft.md as D-001..D-009, status accepted, date 2026-12-09): D-001 three repo kinds: panel (engine, untouched), founder (this monorepo, public), one private repo per product. D-002 two loops, not one chain: the Founder lifecycle (Idea, MVP, Launch, Scale) is the slow outer loop decided by evidence; the SDLC (Plan, Design, Build, Test, Deploy, Maintain) is the fast inner loop run once per change. D-003 modules talk only through accepted artifacts in git, never through each other's internals; the kernel (cells, claim, gate, panel shell) stays minimal. D-004 modular by contract, not by deployment: one Worker, modules are folders with a manifest. D-005 this project is built by cells with rolling-wave planning; cells never decide; decisions are made only through proposed ADRs that the owner accepts. D-006 the hard constraints above. D-007 phases 0 to 3 need no change to the panel kernel; later kernel changes are additive and opt-in per repo. D-008 playbook concepts are catalogued in our own words with stable IDs (no verbatim copies of the PDFs) and a coverage matrix checked by CI proves each concept maps to a module or an explicit gap. D-009 docs/decisions.md is owner-only (protected by the kit); proposed ADRs live in docs/adr/proposed/ and the owner accepts one by adding a line to docs/decisions.md.
+  FILES. (1) docs/charter.md: purpose, users (a founder plus a small team), non-goals, the hard constraints, and the success test: a fresh chat with only this repo can continue the work without contradicting a decision. (2) docs/architecture.md: the two loops, the artifact interface, kernel scope, repo topology, how a stateless chat continues, and a section '## Engine facts' stating exactly: cells are immutable YAML in cells/; only the owner (admin key) or the Steward publishes cells with publish_plan; a chat claims one cell at a time; the cell PR auto-merges when its acceptance commands pass, so merge is NOT human approval; acceptance commands run in the PR checkout; a cell writes only inside its allowed_paths; never cell-writable: cells/**, blueprint.yaml, BLUEPRINT.md, tools/**, .github/**, acceptance/**, docs/decisions.md; status is computed from git; at most 8 outputs per cell; no model API is available in CI. It MUST also contain one line per module of the exact form 'MODULE: <name> - <one sentence>' for exactly these 15 modules: kernel, idea, mvp, launch, scale, plan, design, build, test, deploy, maintain, trace, metrics, capacity, redteam. (3) docs/glossary.md: at least 15 lines of the form '- **term**: definition' covering cell, wave, module, artifact, accepted artifact, gate, stage gate, kernel, Steward, ADR, concept ID, coverage matrix, product repo, hotspot, handoff. (4) docs/CONTINUE.md: at most 80 lines; read order (BLUEPRINT.md, docs/charter.md, docs/architecture.md, docs/glossary.md, docs/decisions.md, then only the files your cell names), the rules (cells never decide; file feedback instead of improvising; commit early), where status lives (ready_cells, computed from git), and a cold-start drill the owner can run in a fresh chat. (5) docs/open-questions.md: the 11 questions answered by cells C-004..C-014 as P-001..P-011 (artifact identity and front-matter; module manifest; gate and validator interface; triggers and events; stage model and stage gates; repo topology and module sync; free-tier budget and degrade modes; privacy and PII; acceptance proxies for knowledge cells; review and separation of duties; human approval ledger), one line each on why it matters. (6) docs/owner/decisions.draft.md: the exact content the owner will commit as docs/decisions.md. (7) docs/owner/owner-steps.md: numbered steps only the owner can do: commit docs/decisions.md from the draft; after this cell merges optionally add protected_paths for docs/charter.md and docs/architecture.md in blueprint.yaml; rotate the admin key because it was pasted in a chat; check repository settings the gate needs; accept an ADR by appending a line to docs/decisions.md. (8) docs/adr/TEMPLATE.md: the ADR template: first line '# P-NNN: title', then 'Status: proposed', 'Date: YYYY-MM-DD', 'Supersedes: none', then sections '## Context', '## Options', '## Decision', '## Consequences', '## Open points', with one line of guidance under each.
+read: []
+allowed_paths:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/CONTINUE.md
+  - docs/open-questions.md
+  - docs/owner/decisions.draft.md
+  - docs/owner/owner-steps.md
+  - docs/adr/TEMPLATE.md
+outputs:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/CONTINUE.md
+  - docs/open-questions.md
+  - docs/owner/decisions.draft.md
+  - docs/owner/owner-steps.md
+  - docs/adr/TEMPLATE.md
+acceptance:
+  - cmd: |
+      for f in docs/charter.md docs/architecture.md docs/glossary.md docs/CONTINUE.md docs/open-questions.md docs/owner/decisions.draft.md docs/owner/owner-steps.md docs/adr/TEMPLATE.md; do test -s $f || { echo missing $f; exit 1; }; done
+      test $(grep -c '^MODULE: ' docs/architecture.md) -ge 15
+      grep -q '^MODULE: kernel' docs/architecture.md
+      grep -q '^## Engine facts' docs/architecture.md
+      test $(grep -c '^- [*][*]' docs/glossary.md) -ge 15
+  - cmd: |
+      test $(wc -l < docs/CONTINUE.md) -le 80
+      grep -q 'next_cell' docs/CONTINUE.md
+      for d in D-001 D-002 D-003 D-004 D-005 D-006 D-007 D-008 D-009; do grep -q $d docs/owner/decisions.draft.md || { echo missing $d; exit 1; }; done
+      for p in P-001 P-005 P-011; do grep -q $p docs/open-questions.md || { echo missing $p; exit 1; }; done
+      grep -q '## Open points' docs/adr/TEMPLATE.md
+notes: |
+  Planner context (this chat) holds both PDFs; this cell does not need them. If you are a replacement chat, everything you need is in this goal.

@@ -1,0 +1,23 @@
+id: C-017
+title: Module briefs for the inner loop and shared services
+priority: 4
+goal: |
+  Write docs/plan/modules-inner-shared.md: one brief per module of the SDLC loop and of the shared services, as input to the wave 2 contract cells. For each of plan, design, build, test, deploy, maintain, trace, metrics, capacity, redteam write a section '## Module: <name>' with these labelled lines: 'Purpose:' (one sentence); 'Consumes:'; 'Produces:'; 'Gate:' (machine-checkable evidence; human judgment explicit and tied to P-011); 'Playbook controls realised:' (concept IDs from docs/concepts/sdlc-playbook.md and, for the shared services, the founder concepts they support); 'Depends on:' (P-numbers of the proposed ADRs); 'First cells:' (3 to 6 titles); 'Free cost:'. Build and test are mostly the existing kernel: say what the module adds beyond it. Deploy must state that agents never hold production credentials and production release needs a human trigger. Maintain must say honestly that detection is deterministic and a human starts the chat that responds. Also add a final section '## Kernel changes' listing every change to the panel kernel that any brief implies, each marked additive and opt-in, with the phase in which it would be needed (not before phase 4). Mark every proposal as pending until its ADR is accepted. Do not decide: propose.
+after:
+  - C-015
+read:
+  - docs/architecture.md
+  - docs/concepts/coverage.md
+  - docs/adr/review-wave1.md
+allowed_paths:
+  - docs/plan/modules-inner-shared.md
+outputs:
+  - docs/plan/modules-inner-shared.md
+acceptance:
+  - cmd: |
+      f=docs/plan/modules-inner-shared.md
+      for m in plan design build test deploy maintain trace metrics capacity redteam; do grep -q "^## Module: $m" $f || { echo missing $m; exit 1; }; done
+      grep -q '^## Kernel changes' $f
+      test $(grep -c '^Gate:' $f) -ge 10
+      test $(grep -c '^Depends on:' $f) -ge 10
+      grep -Eq 'SD-[A-Z]+-[0-9]{2}' $f

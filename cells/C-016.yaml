@@ -1,0 +1,25 @@
+id: C-016
+title: Module briefs for the outer loop (idea, mvp, launch, scale)
+priority: 4
+goal: |
+  Write docs/plan/modules-outer.md: one brief per Founder-lifecycle module, as input to the wave 2 contract cells. For each of idea, mvp, launch, scale write a section '## Module: <name>' with these labelled lines: 'Purpose:' (one sentence); 'Consumes:' (artifact types, with the producing module); 'Produces:' (artifact types); 'Gate:' (the machine-checkable exit evidence; keep human judgment explicit and name the owner approval per P-011); 'Failure modes guarded:' (the playbook challenges); 'Concepts:' (concept IDs from docs/concepts/founder-playbook.md); 'Depends on:' (P-numbers of the proposed ADRs); 'First cells:' (3 to 6 cell titles for wave 2); 'Free cost:' (requests, Actions minutes, chat effort).
+  The mvp section must be the most detailed: inputs (validated problem and assumptions register from idea, solution concept, prototype findings); outputs (scope document with amendment criteria, architecture context, measurement plan fixed before launch, feedback intake, PMF evidence pack, pivot diagnostic); gate (for example the Sean Ellis test above 40 percent very disappointed, retention at day 7 and day 30 against the pre-registered targets, effort test, no scope change without recorded user evidence, security review done before any user touches it). Mark every proposal as pending until its ADR is accepted. Do not decide: propose.
+after:
+  - C-015
+read:
+  - docs/architecture.md
+  - docs/concepts/coverage.md
+  - docs/adr/review-wave1.md
+allowed_paths:
+  - docs/plan/modules-outer.md
+outputs:
+  - docs/plan/modules-outer.md
+acceptance:
+  - cmd: |
+      f=docs/plan/modules-outer.md
+      for m in idea mvp launch scale; do grep -q "^## Module: $m" $f || { echo missing $m; exit 1; }; done
+      test $(grep -c '^Gate:' $f) -ge 4
+      test $(grep -c '^Consumes:' $f) -ge 4
+      test $(grep -c '^Produces:' $f) -ge 4
+      test $(grep -c '^Depends on:' $f) -ge 4
+      grep -Eq 'FP-[A-Z]+-[0-9]{2}' $f

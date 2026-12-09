@@ -1,0 +1,25 @@
+id: C-010
+title: ADR proposal P-007 free-tier budget and degrade modes
+priority: 5
+goal: |
+  Question: how do we stay 100 percent free as load grows? Decide: which free quotas matter (Cloudflare Workers requests and CPU, KV reads and writes, Durable Object requests, GitHub Actions minutes for public versus private repos, claude.ai free usage per teammate) and mark every number as 'verify current limits' with a source link to check; a per-module cost declaration; a budget meter; degrade modes (slower polling, dropping ledger writes, batching); changes the existing panel Worker would need, listed as proposals for the owner and not decided here; rules against rotating accounts to bypass limits (capacity-aware scheduling per person instead). Write ONE record following docs/adr/TEMPLATE.md. Engine facts are in docs/architecture.md. Do not edit any other file. Cite at least one concept ID and one constraint from docs/charter.md.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/adr/TEMPLATE.md
+allowed_paths:
+  - docs/adr/proposed/P-007-free-tier-budget.md
+outputs:
+  - docs/adr/proposed/P-007-free-tier-budget.md
+acceptance:
+  - cmd: |
+      f=docs/adr/proposed/P-007-free-tier-budget.md
+      test -f $f && grep -q '^Status: proposed' $f && grep -q '^Supersedes:' $f && grep -q '^## Context' $f && grep -q '^## Options' $f && grep -q '^## Decision' $f && grep -q '^## Consequences' $f && grep -q '^## Open points' $f
+  - cmd: |
+      f=docs/adr/proposed/P-007-free-tier-budget.md
+      n=$(wc -w < $f); test $n -ge 250 && test $n -le 1000 && ! grep -Eqi 'TBD|TODO' $f && grep -Eq '(FP|SD)-[A-Z]+-[0-9]{2}' $f

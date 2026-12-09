@@ -1,0 +1,25 @@
+id: C-004
+title: ADR proposal P-001 artifact identity and front-matter
+priority: 5
+goal: |
+  Question: how is every artifact identified and described so any module can read another module's output without knowing its internals? Decide: the ID scheme per artifact type (intent, spec, hypothesis, interview note, evidence, scope, decision, review, incident and others you find necessary); the type registry; the front-matter fields (id, type, module, status, traces, produced_by, schema_version and any other you justify); the allowed statuses and who may change them; immutability and superseding; file-path conventions; how traces are validated deterministically. The approval meaning of 'accepted' is P-011: reference it, do not decide it. Write ONE record following docs/adr/TEMPLATE.md. Engine facts are in docs/architecture.md. Do not edit any other file. Cite at least one concept ID and one constraint from docs/charter.md.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/adr/TEMPLATE.md
+allowed_paths:
+  - docs/adr/proposed/P-001-artifact-identity.md
+outputs:
+  - docs/adr/proposed/P-001-artifact-identity.md
+acceptance:
+  - cmd: |
+      f=docs/adr/proposed/P-001-artifact-identity.md
+      test -f $f && grep -q '^Status: proposed' $f && grep -q '^Supersedes:' $f && grep -q '^## Context' $f && grep -q '^## Options' $f && grep -q '^## Decision' $f && grep -q '^## Consequences' $f && grep -q '^## Open points' $f
+  - cmd: |
+      f=docs/adr/proposed/P-001-artifact-identity.md
+      n=$(wc -w < $f); test $n -ge 250 && test $n -le 1000 && ! grep -Eqi 'TBD|TODO' $f && grep -Eq '(FP|SD)-[A-Z]+-[0-9]{2}' $f

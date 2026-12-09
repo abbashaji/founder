@@ -1,0 +1,25 @@
+id: C-005
+title: ADR proposal P-002 module manifest
+priority: 5
+goal: |
+  Question: what exactly is a module and how does it declare itself? Decide the module.yaml schema: name, version, stage or loop it belongs to, consumes and produces (artifact types from P-001), gate (validators), cell templates, triggers, panel views, metrics it emits, free-tier cost declaration, activation conditions; where manifests live in the founder monorepo; how a manifest is validated; how a product repo enables modules; compatibility rules between module versions. Write ONE record following docs/adr/TEMPLATE.md. Engine facts are in docs/architecture.md. Do not edit any other file. Cite at least one concept ID and one constraint from docs/charter.md.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/adr/TEMPLATE.md
+allowed_paths:
+  - docs/adr/proposed/P-002-module-manifest.md
+outputs:
+  - docs/adr/proposed/P-002-module-manifest.md
+acceptance:
+  - cmd: |
+      f=docs/adr/proposed/P-002-module-manifest.md
+      test -f $f && grep -q '^Status: proposed' $f && grep -q '^Supersedes:' $f && grep -q '^## Context' $f && grep -q '^## Options' $f && grep -q '^## Decision' $f && grep -q '^## Consequences' $f && grep -q '^## Open points' $f
+  - cmd: |
+      f=docs/adr/proposed/P-002-module-manifest.md
+      n=$(wc -w < $f); test $n -ge 250 && test $n -le 1000 && ! grep -Eqi 'TBD|TODO' $f && grep -Eq '(FP|SD)-[A-Z]+-[0-9]{2}' $f

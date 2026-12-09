@@ -1,0 +1,37 @@
+id: C-015
+title: Consistency review of the wave 1 ADR proposals
+type: integration
+priority: 6
+goal: |
+  Read the eleven proposed ADRs P-001..P-011 in docs/adr/proposed/, docs/charter.md, docs/architecture.md and docs/concepts/coverage.md. Write docs/adr/review-wave1.md with sections '## Contradictions' (pairs of ADRs that disagree, with the exact conflicting statements, or the sentence 'none found' after you checked every pair that shares a topic), '## Gaps' (questions no ADR answers, concepts in the coverage matrix that no ADR or planned module can realise), '## Terms' (every new term the ADRs introduce) and '## Recommended order of acceptance' (the order the owner should accept them, with the reason). Then merge the new terms into docs/glossary.md as '- **term**: definition' lines (append only) and append any new open questions to docs/open-questions.md. Do not edit the ADRs. Do not decide anything: you only report and record.
+after:
+  - C-003
+  - C-004
+  - C-005
+  - C-006
+  - C-007
+  - C-008
+  - C-009
+  - C-010
+  - C-011
+  - C-012
+  - C-013
+  - C-014
+read:
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/open-questions.md
+allowed_paths:
+  - docs/adr/review-wave1.md
+  - docs/glossary.md
+  - docs/open-questions.md
+outputs:
+  - docs/adr/review-wave1.md
+  - docs/glossary.md
+  - docs/open-questions.md
+acceptance:
+  - cmd: |
+      f=docs/adr/review-wave1.md
+      for p in P-001 P-002 P-003 P-004 P-005 P-006 P-007 P-008 P-009 P-010 P-011; do grep -q $p $f || { echo missing $p; exit 1; }; done
+      for s in '## Contradictions' '## Gaps' '## Terms' '## Recommended order of acceptance'; do grep -q "$s" $f || { echo missing section $s; exit 1; }; done
+  - cmd: python3 checks/check_coverage.py

@@ -1,0 +1,25 @@
+id: C-008
+title: ADR proposal P-005 stage model and stage gates
+priority: 5
+goal: |
+  Question: how does a product move through Idea, MVP, Launch, Scale and how do the outer loop and the inner SDLC loop interact? Decide: a stage file format and location in a product repo; exit criteria expressed as machine-checkable evidence links; the build gate that refuses MVP implementation cells until Idea evidence exists (and how, given the kernel is unchanged in phases 0 to 3); how modules activate per stage; who may advance or regress a stage (the owner, recorded per P-011); pivots; how scope enters the SDLC loop and how metrics and incidents return to the founder loop. Write ONE record following docs/adr/TEMPLATE.md. Engine facts are in docs/architecture.md. Do not edit any other file. Cite at least one concept ID and one constraint from docs/charter.md.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/charter.md
+  - docs/architecture.md
+  - docs/glossary.md
+  - docs/adr/TEMPLATE.md
+allowed_paths:
+  - docs/adr/proposed/P-005-stage-model-gates.md
+outputs:
+  - docs/adr/proposed/P-005-stage-model-gates.md
+acceptance:
+  - cmd: |
+      f=docs/adr/proposed/P-005-stage-model-gates.md
+      test -f $f && grep -q '^Status: proposed' $f && grep -q '^Supersedes:' $f && grep -q '^## Context' $f && grep -q '^## Options' $f && grep -q '^## Decision' $f && grep -q '^## Consequences' $f && grep -q '^## Open points' $f
+  - cmd: |
+      f=docs/adr/proposed/P-005-stage-model-gates.md
+      n=$(wc -w < $f); test $n -ge 250 && test $n -le 1000 && ! grep -Eqi 'TBD|TODO' $f && grep -Eq '(FP|SD)-[A-Z]+-[0-9]{2}' $f

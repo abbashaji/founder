@@ -1,0 +1,21 @@
+id: C-003
+title: Coverage matrix and checker
+priority: 8
+goal: |
+  Map every concept ID of docs/concepts/founder-playbook.md and docs/concepts/sdlc-playbook.md to the module that will own it. Write docs/concepts/coverage.md: a table with the header | ID | Module | Note |. Module is exactly one name taken from the lines 'MODULE: <name> - ...' of docs/architecture.md, or the word gap. The Note column is at least 5 characters: for a gap it states why (paid feature, out of scope) and the free substitute if any; for a module it names the artifact or gate that realises the concept. Every concept ID appears exactly once, in the same order as the catalogues.
+  Write checks/check_coverage.py (Python 3 standard library only): reads both catalogues, the MODULE lines and coverage.md; prints at most 30 lines; exit 1 listing (a) IDs missing from the matrix, (b) IDs in the matrix that are not in a catalogue, (c) duplicates, (d) unknown module names, (e) notes shorter than 5 characters; on success prints the count of concepts per module and the number of gaps and exits 0.
+after:
+  - C-000
+  - C-001
+  - C-002
+read:
+  - docs/architecture.md
+allowed_paths:
+  - docs/concepts/coverage.md
+  - checks/check_coverage.py
+outputs:
+  - docs/concepts/coverage.md
+  - checks/check_coverage.py
+acceptance:
+  - cmd: python3 checks/check_coverage.py
+  - cmd: test -s docs/concepts/coverage.md

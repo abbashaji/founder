@@ -1,0 +1,23 @@
+id: C-001
+title: Concept catalogue of The Founder's Playbook
+priority: 9
+lease_minutes: 30
+goal: |
+  Create docs/concepts/founder-playbook.md: a catalogue of every distinct concept in 'The Founder's Playbook: Building an AI-Native Startup' (35 pages) in OUR OWN WORDS: at most 20 words per row and never more than 6 consecutive words copied from the source. REQUIRES the PDF attached to your chat: if it is not there, call cell_signal feedback with the text 'attach The_founders_playbook.pdf to the chat' and stop; never invent concepts.
+  Format: a short intro paragraph, then ONE table with the header | ID | Concept | Pages | Kind | Artifact or behaviour | Free |. Kind is one of: stage-goal, exit-criterion, challenge, practice, exercise, metric, role, tool-surface. Free is F (doable with free chats and free infra), P (partly) or X (needs a paid feature; name the substitute in the Artifact column). IDs: FP-FRAME-NN (framing chapters 1, 2, 7 and the three-surface split), FP-IDEA-NN, FP-MVP-NN, FP-LAUNCH-NN, FP-SCALE-NN, numbered from 01 within each group, unique.
+  Cover at least: each stage's goal and exit criteria; every named challenge; every exercise; every named test or metric (Sean Ellis 40 percent, effort test, CAC, LTV, payback, retention D7 and D30); roles; the three automation areas (research, agentic coding, workflow automation). At least 45 rows.
+read: []
+allowed_paths:
+  - docs/concepts/founder-playbook.md
+outputs:
+  - docs/concepts/founder-playbook.md
+acceptance:
+  - cmd: |
+      f=docs/concepts/founder-playbook.md
+      test $(grep -Ec '^[|] FP-(FRAME|IDEA|MVP|LAUNCH|SCALE)-[0-9]{2} [|]' $f) -ge 45
+      test -z "$(grep -Eo '^[|] FP-[A-Z]+-[0-9]{2}' $f | sort | uniq -d)"
+  - cmd: |
+      f=docs/concepts/founder-playbook.md
+      awk -F'|' '/^[|] FP-/ { if (NF != 8) bad=1; g=$7; gsub(/ /,"",g); if (g != "F" && g != "P" && g != "X") bad=1 } END { exit bad }' $f
+notes: |
+  Only a context that holds the PDF can do this cell. Copyright: paraphrase only; no copied passages.
