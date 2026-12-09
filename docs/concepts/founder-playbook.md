@@ -72,3 +72,40 @@ One row per distinct concept of *The Founder's Playbook: Building an AI-Native S
 | FP-MVP-24 | PMF is a pattern across iteration cycles | p.19 | exit-criterion | Gate needs several cycles of evidence | F |
 | FP-MVP-25 | Pivot on evidence: new segment or new value proposition | p.19 | practice | Pivot decision artifact | F |
 | FP-MVP-26 | After three flat cycles run a three-question diagnostic | p.20 | exercise | Diagnostic cell with fixed questions | F |
+| FP-LAUNCH-01 | Goal: turn early traction into repeatable growth and a real company | p.22 | stage-goal | Launch stage gate | F |
+| FP-LAUNCH-02 | Exit: channel-driven growth with known CAC, LTV and payback | p.22 | exit-criterion | Unit-economics artifact linked to data | F |
+| FP-LAUNCH-03 | Exit: production workloads handled, hardened and compliant | p.22 | exit-criterion | Hardening and compliance checklist | P |
+| FP-LAUNCH-04 | Exit: operations run without founder bottlenecks | p.22 | exit-criterion | Operations inventory with named owners | F |
+| FP-LAUNCH-05 | MVP shortcuts come due as debt | p.22 | challenge | Debt log reviewed at stage gate | F |
+| FP-LAUNCH-06 | Architecture audit, targeted refactor, wider test coverage | p.22-24 | practice | Audit cell then remediation sequencing cell | F |
+| FP-LAUNCH-07 | Write down architecture decisions that lived in heads | p.24 | practice | Retroactive ADR cells | F |
+| FP-LAUNCH-08 | The founder becomes the bottleneck | p.23 | challenge | Founder-only decision queue and stall alarms | F |
+| FP-LAUNCH-09 | Inventory all founder work: automate, delegate or keep | p.23-24 | exercise | Operations load artifact with three classes | F |
+| FP-LAUNCH-10 | Specify each automation: trigger, rules, output, destination | p.24 | exercise | Workflow spec artifact; running it needs a scheduler | P |
+| FP-LAUNCH-11 | Security and compliance can no longer be deferred | p.23 | challenge | Compliance workstream inside the cell plan | F |
+| FP-LAUNCH-12 | Check against SOC 2, GDPR or HIPAA style standards | p.24 | exercise | Gap analysis cell; not a substitute for qualified review | P |
+| FP-LAUNCH-13 | Compliance is a continuous workstream, not a one-off | p.24 | practice | Compliance documents updated by recurring cells | F |
+| FP-LAUNCH-14 | Expanding to new markets too early blurs your data | p.23 | challenge | Expansion gate requiring baseline metrics | F |
+| FP-LAUNCH-15 | Lightweight product management system: cadence, spec, triage, brief | p.24 | exercise | Operating-system artifact with four parts | F |
+| FP-LAUNCH-16 | Operational layer: scheduling, routing, report compilation | p.24 | tool-surface | Actions cron reports; chats cannot schedule themselves | X |
+| FP-SCALE-01 | Founder shifts from builder to public-facing executive | p.26 | role | Cockpit highlights founder-only work | F |
+| FP-SCALE-02 | Goal: systematic growth backed by mature operations | p.26 | stage-goal | Scale stage gate | F |
+| FP-SCALE-03 | Moat from depth: expertise, integrations, proprietary data | p.26 | stage-goal | Moat artifact with three evidence sections | F |
+| FP-SCALE-04 | Exit: profitability, IPO-readiness or acquisition readiness | p.26 | exit-criterion | Scale gate evidence pack | F |
+| FP-SCALE-05 | Test: would users stay if an incumbent copied you | p.26 | exit-criterion | Moat narrative reviewed by a red-team cell | F |
+| FP-SCALE-06 | Delegate the operational layer and learn to trust it | p.26-27 | challenge | Bottleneck map and handoff criteria | F |
+| FP-SCALE-07 | Turn tacit founder knowledge into documented systems | p.27 | practice | Domain knowledge and playbook files | F |
+| FP-SCALE-08 | Customers expect dependable support, docs and reliability promises | p.27 | challenge | Enterprise readiness documents | F |
+| FP-SCALE-09 | Hiring, payroll, accounting and legal functions are needed | p.27 | challenge | Function checklists; providers are external | P |
+| FP-SCALE-10 | Organic growth has a ceiling; build a go-to-market function | p.27-29 | challenge | GTM artifacts set | F |
+| FP-SCALE-11 | Separate messaging for users, investors, buyers and analysts | p.28-29 | practice | Messaging architecture artifact | F |
+| FP-SCALE-12 | Map what stalls if the founder is away a week | p.28 | exercise | Bottleneck map and absence drill | F |
+| FP-SCALE-13 | Gap analysis against three dream enterprise accounts | p.28 | exercise | Enterprise gap analysis artifact | F |
+| FP-SCALE-14 | Logging, monitoring and incident tooling make SLAs real | p.28 | practice | Maintain module with free monitoring | P |
+| FP-SCALE-15 | Capture domain expertise as persistent context and routines | p.29 | practice | Domain files and policy files; no skills feature assumed | P |
+| FP-SCALE-16 | Edge-case tests a generic competitor would fail | p.29 | exercise | Domain edge-case corpus checked in CI | F |
+| FP-SCALE-17 | Accepted and rejected outputs feed a data flywheel | p.29 | practice | Feedback loop design artifact; no model training here | P |
+| FP-SCALE-18 | One-page moat narrative about how long the flywheel spins | p.29 | exercise | Moat narrative artifact | F |
+| FP-SCALE-19 | Workflow lock-in through integrations and customer automations | p.30 | practice | Integration depth map | F |
+| FP-SCALE-20 | Integration audit of the top ten customers | p.30 | exercise | Audit artifact with switching-cost estimate | F |
+| FP-SCALE-21 | Sales needs demos, sandboxes and API docs beyond a video | p.29 | practice | Demo and docs cells | P |
