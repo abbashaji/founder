@@ -82,3 +82,61 @@ First cells: Bands configuration format and validator; Detection script with rol
 Free cost: No Worker requests. One scheduled Actions job per day, an estimated 1 to 2 minutes a day (about 30 to 60 minutes a month), counted against P-007. Under red degrade mode the job may be paused.
 
 Honest limit: detection is deterministic and runs without a chat. Response is not automatic. A script finds a breach and writes a report, a proposal file or a notification; a human starts the chat that diagnoses or fixes it. No agent is invoked without a person, because chats cannot be started by a schedule here. Time from breach to a started chat therefore depends on the owner's or a teammate's availability, and the metrics module should report that wait (SD-MAINTAIN-17).
+
+## Module: trace
+
+Purpose: Link intent, spec, cell, review, release and incident so the audit trail can be followed in both directions.
+Consumes: Artifact front-matter traces (P-001), the approval ledger (P-011), cell commits in git, review findings, release and incident artifacts.
+Produces: A trace validator, computed reverse links, a source-of-truth declaration per artifact type, an owner approval ledger view and a trace report from intent to release.
+Gate: Machine-checkable: every trace ID resolves, links exist in both directions once reverse links are computed, ledger lines are append-only and no `cell(C-` commit touched the ledger (P-011 rule 5), an accepted artifact traces only to accepted or superseded ones. Human judgment, explicit: none is decided by trace itself; it reports, and the owner's approvals live in the ledger (P-011).
+Playbook controls realised: SD-FRAME-09, SD-FRAME-12, SD-FRAME-13, SD-FRAME-14, SD-FRAME-18, SD-FRAME-19, SD-PLAN-10, SD-DESIGN-09, SD-DESIGN-10. Founder concepts it supports: the build gate (FP-IDEA-01) and stage exit evidence (FP-IDEA-04, FP-SCALE-04), through the single `accepted` check that triggers and gates call.
+Depends on: P-001, P-011, P-003, P-004, P-005. Open: C-1 (a `superseded` flip changes the blob sha, so the accepted check and the trace rule disagree) must be settled first.
+First cells: Trace validator with fixtures; Accepted-state check library used by triggers and gates; Reverse-link report script; Source-of-truth declaration per artifact type; Ledger append-only check.
+Free cost: No Worker requests. Validator and report run in CI, an estimated 1 Actions minute per pull request that touches artifacts. History checks need CI checkout depth (open point, unverified).
+
+## Module: metrics
+
+Purpose: Derive leading and lagging measures from git and from product data for stage gates and the founder view.
+Consumes: Git history (commit times, cell commits, heals, reopens), CI and workflow logs, the approval ledger, committed product data snapshots, targets from measurement plans.
+Produces: Derived metric files, a founder decision queue file, cycle-time and waiting-time reports, an evidence-versus-cell-count ratio, alarms as report files (not as cells), a tracked eval pass-rate list.
+Gate: Machine-checkable: the same inputs give the same bytes out (P-003), a derived file matches a fresh computation, product data only enters through a committed snapshot artifact. Human judgment, explicit: metrics never decides a stage exit; the owner reads the figures and records the exit in the ledger (P-011).
+Playbook controls realised: FP-FRAME-03, FP-FRAME-12, FP-IDEA-06, FP-IDEA-08, FP-SCALE-01, SD-FRAME-02, SD-FRAME-05, SD-PLAN-11, SD-PLAN-12, SD-DESIGN-12, SD-DESIGN-13, SD-BUILD-08, SD-BUILD-09, SD-BUILD-17, SD-BUILD-22, SD-BUILD-28, SD-BUILD-29, SD-TEST-11, SD-TEST-12, SD-TEST-18, SD-TEST-19, SD-DEPLOY-11, SD-DEPLOY-12, SD-DEPLOY-28, SD-DEPLOY-29, SD-DEPLOY-38, SD-DEPLOY-39, SD-MAINTAIN-17, SD-MAINTAIN-18. Rendering of the founder view and queue is not promised before a kernel hook (see Kernel changes).
+Depends on: P-001, P-002, P-004, P-005, P-007, P-011. Open: G-7 (who commits product data and as which type) and G-1 (where the ledger lives).
+First cells: Git-derived cycle-time script and fixtures; Founder-only decision queue file generator; Evidence-versus-cell ratio and zero-interview alarm; Product data snapshot artifact format; CI and workflow log summary script; Metrics definitions file with targets.
+Free cost: No Worker requests. A scheduled or on-demand script, an estimated 1 Actions minute a day. A generated file needs a committer; chats have no shell, so an Action or the owner commits it (open, G-3).
+
+## Module: capacity
+
+Purpose: Track the free-tier budget and teammates' chat capacity, and size cells to fit.
+Consumes: The limits file with checked dates (P-007), module cost blocks (P-002, P-007), teammates' stated availability, open and running cell counts, review load.
+Produces: A capacity artifact per teammate (days and chats per week), a budget meter report, a cell-sizing guide, a concurrency bound tied to reviewers, an amber and red degrade-mode report.
+Gate: Machine-checkable: summed module costs stay under 50 percent of each quota, every limit has a source URL and a `checked` date no older than 90 days, a capacity artifact exists for each named teammate. Human judgment, explicit: the owner confirms the limit figures pasted from provider dashboards and any decision to enable another module; both are ledger lines (P-011).
+Playbook controls realised: FP-FRAME-10, SD-BUILD-25, SD-BUILD-27. Founder concepts it supports: the free-first rule and the cost blocks of P-007, so that every other brief's Free cost line can be summed.
+Depends on: P-007, P-002, P-001, P-011. Open: G-14 (capacity as data has no artifact type yet), C-4 (two cost block shapes).
+First cells: Limits file format and validator; Budget meter script; Capacity artifact type and template; Cell-sizing guide; Concurrency-versus-reviewers rule; Degrade-mode classification of scheduled jobs.
+Free cost: No Worker requests. The meter runs on demand, a fraction of an Actions minute. The real cost is human: owner pastes dashboard figures about every 90 days (P-007).
+
+## Module: redteam
+
+Purpose: Provide structured adversarial review (devil's advocate, pre-mortem, competitor red team) that any other module can call on.
+Consumes: The artifact under review, its traces, disconfirming evidence sections, metrics definitions, moat and competitor artifacts.
+Produces: Red-team cell templates with required findings, review artifacts (REV, P-001), an asymmetry check result, red-team findings on measurement plans and moat narratives.
+Gate: Machine-checkable: required sections present, the minimum count of findings, the asymmetry rule (minimum share of challenging claims) computed by a validator (P-009), every finding has a severity. Human judgment, explicit: whether to accept or waive a finding is the owner's alone, recorded as a waiver in the ledger (P-010, P-011); a red-team cell cannot waive its own finding.
+Playbook controls realised: FP-IDEA-09, FP-IDEA-10, FP-IDEA-12, FP-IDEA-25, FP-MVP-19, FP-SCALE-05. It also serves the independence rules of SD-DEPLOY-10 for non-release reviews.
+Depends on: P-009, P-010, P-001, P-003, P-011. Open: C-6 (no waiver kind in the ledger), C-9 (two review identity schemes), and P-009's wrong citation of FP-IDEA-01 for the asymmetry check (should be FP-IDEA-25).
+First cells: Devil's advocate cell template; Pre-mortem cell template; Competitor red-team template; Asymmetry-check validator; Findings format with severity and owner response; Red-team on measurement plan template.
+Free cost: No Worker requests. About 1 Actions minute per review for validation. One extra chat per review, started in a separate chat from the author (P-010 independence); weak independence is recorded, not hidden.
+
+## Kernel changes
+
+Every change to the panel kernel that any brief above implies. The kernel stays untouched in phases 0 to 3 (D-007). Each item is a proposal, **pending until its ADR is accepted**, **additive**, **opt-in** (off by default per repo), and not needed before phase 4.
+
+- Build gate hook (phase 4). An optional check at publish or claim time that refuses build cells while the module or stage evidence is missing, calling the ledger check of the trace module. Implied by plan, design, build, deploy (FP-IDEA-01, SD-BUILD-07). Additive and opt-in.
+- Founder view and queue rendering (phase 4). An optional panel view that reads the generated decision queue and metrics files. Implied by metrics and maintain (FP-FRAME-03, FP-LAUNCH-08, FP-SCALE-01, SD-FRAME-05, SD-MAINTAIN-13). Additive and opt-in; the data exists without it.
+- Cell template key (phase 4). Optional `template: module@version` accepted in cell YAML and ignored when unset. Implied by every module's first cells (G-6). Additive and opt-in; whether the engine accepts extra keys is unverified.
+- Path protection globs in `blueprint.yaml` (phase 4). Optional globs for module validator folders. Implied by test and build (SD-TEST-09, P-003). Additive and opt-in; the owner may instead use the existing `acceptance/**` rule and need no change.
+- Launcher identity retained on the cell branch (phase 4). Optional record of which chat or person launched a cell, used for reviewer independence. Implied by deploy and redteam (P-010, SD-DEPLOY-10). Additive and opt-in; whether git already keeps it is unverified.
+- Module prerequisite graph and play template (phase 4). An optional tool that reads module manifests. Implied by capacity and the manifest (SD-FRAME-15, SD-FRAME-16). Additive and opt-in.
+- Concurrency hint at claim (phase 4). An optional warning when open cells exceed the reviewer bound. Implied by capacity (SD-BUILD-27). Additive and opt-in.
+
+Not a kernel change, listed so nobody adds it: detection, triggers, release workflows and scanner workflows all run as owner-installed Actions or scripts in the product repo, not in the engine; no kernel code is needed for maintain, deploy or test beyond the items above.
