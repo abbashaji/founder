@@ -48,3 +48,51 @@ One row per distinct concept of *The AI-Native SDLC Playbook* (54 pages), in our
 | SD-DESIGN-11 | Log the spec, its prompt and policy versions in force | p.17 | governance-control | Policy versions recorded in the spec | F |
 | SD-DESIGN-12 | Time from intent commit to spec commit | p.17 | leading-metric | Git timestamps | F |
 | SD-DESIGN-13 | Requirements rework after build starts | p.17 | lagging-metric | Spec commits after first plan commit | F |
+| SD-BUILD-01 | Nothing is implemented without an accepted plan | p.18-19 | play | Plan before code inside each cell | F |
+| SD-BUILD-02 | Start in plan mode; the agent interviews the engineer | p.19 | step | Read-only planning step in the cell | P |
+| SD-BUILD-03 | Plan names files, order of work and proof | p.19-20 | artifact | Plan artifact | F |
+| SD-BUILD-04 | Interrogate the plan for risks and discarded options | p.19 | step | Plan review prompt | F |
+| SD-BUILD-05 | A newcomer could implement from the plan alone | p.20 | step | Self-sufficiency check | F |
+| SD-BUILD-06 | Update the plan in the same commit when work departs | p.20 | step | Validator compares plan and diff | P |
+| SD-BUILD-07 | Plan mode blocks edits until the plan is accepted | p.20 | governance-control | Plan accepted before implementation cells | P |
+| SD-BUILD-08 | Share of changes merging from the first pass | p.21 | leading-metric | Attempts per cell from git | F |
+| SD-BUILD-09 | Rework cycles and diff-to-plan match | p.21 | lagging-metric | Heals and reopens from git | F |
+| SD-BUILD-10 | Auto mode applies edits without per-edit prompts | p.21 | play | Cells already run unattended; no editor | P |
+| SD-BUILD-11 | Auto mode becomes default as guardrails mature | p.21 | governance-control | Autonomy tiers per cell risk | P |
+| SD-BUILD-12 | Review moves from watching actions to reading artifacts | p.21 | shift | Artifact-based review | F |
+| SD-BUILD-13 | Rules file: conventions, commands, architecture, repeat mistakes | p.23-24 | play | Project rules file read by every cell | F |
+| SD-BUILD-14 | Generate a starter, trim to new-joiner essentials | p.23 | step | Short rules file | F |
+| SD-BUILD-15 | Version-control it; correct repeated mistakes in it | p.23 | step | Rules changes reviewed like code | F |
+| SD-BUILD-16 | Keep it under a page | p.23 | step | Size validator | F |
+| SD-BUILD-17 | Track repeated mistakes and time to first merged change | p.24 | leading-metric | Git history | F |
+| SD-BUILD-18 | Skills turn institutional knowledge into applied rules | p.25 | play | Policy files with named owners | P |
+| SD-BUILD-19 | Write a skill only for knowledge needing consistency | p.25 | step | Policy-versus-rule test | F |
+| SD-BUILD-20 | Skills ship in the repo or a plugin; test triggering | p.25 | step | Policy files in repo; trigger test cell | P |
+| SD-BUILD-21 | A skill is advisory; a hook makes it enforceable | p.26 | governance-control | Validator behind each policy | F |
+| SD-BUILD-22 | Review findings citing policy should trend to zero | p.26 | lagging-metric | Findings by policy from reviews | F |
+| SD-BUILD-23 | Hooks block protected paths, run lint, keep secrets out | p.27 | governance-control | Gate path rules and secret scan in CI | P |
+| SD-BUILD-24 | Build-time hooks stay fast; heavy checks run later | p.27 | step | Cheap validators per cell | F |
+| SD-BUILD-25 | One engineer drives parallel sessions in separate worktrees | p.27-28 | play | Parallel cells run by different teammates | F |
+| SD-BUILD-26 | Subagents are scoped helpers with their own context | p.27-29 | play | Reviewer and verifier cells | P |
+| SD-BUILD-27 | Start with two or three streams; limit is review capacity | p.28 | step | Concurrency bounded by reviewers | F |
+| SD-BUILD-28 | Concurrent sessions per engineer while review quality holds | p.29 | leading-metric | Cell concurrency against rework | F |
+| SD-BUILD-29 | Merged changes per person read with rework rate | p.29 | lagging-metric | Merged cells per person | F |
+| SD-TEST-01 | Always give the agent a way to verify its own work | p.31 | play | Acceptance commands in every cell | F |
+| SD-TEST-02 | Feedback loop differs from a fresh-context verifier | p.31 | play | Independent verification cell | P |
+| SD-TEST-03 | Wrap checks in one command that fails non-zero | p.32 | step | Acceptance wrappers | F |
+| SD-TEST-04 | List commands with healthy output in the rules file | p.32 | step | Rules file section | F |
+| SD-TEST-05 | State a quantifiable target for the work | p.32 | step | Measurable acceptance | F |
+| SD-TEST-06 | Fix bugs by failing test first, then pass it unchanged | p.32 | step | Test-first cells | F |
+| SD-TEST-07 | UI work verified by screenshot comparison | p.32 | step | Chats have no browser; manual owner check | X |
+| SD-TEST-08 | Verification is part of the definition of done | p.32-33 | step | Done means acceptance green | F |
+| SD-TEST-09 | The fix must not be able to weaken its own check | p.32 | governance-control | Protected paths for tests and validators | P |
+| SD-TEST-10 | Evidence is the toolchain's literal output | p.33 | governance-control | CI logs on the pull request | F |
+| SD-TEST-11 | First-pass CI success for agent changes | p.33 | leading-metric | CI results from git | F |
+| SD-TEST-12 | Review time per PR and change failure rate | p.33 | lagging-metric | Metrics from git and incidents | F |
+| SD-TEST-13 | Evals act as stage-gate QA for agent configuration | p.34 | play | Eval cells run by humans in chats | P |
+| SD-TEST-14 | Run evals when configuration or model changes | p.34 | step | No model API in CI; scheduled human-run evals | X |
+| SD-TEST-15 | Start from 20 to 50 real tasks with expected outcomes | p.34 | step | Task corpus in repo | F |
+| SD-TEST-16 | Gate configuration changes on the eval pass rate | p.34-35 | governance-control | Manual gate by the owner | P |
+| SD-TEST-17 | Each production incident becomes a permanent eval | p.35 | step | Regression task from incident | F |
+| SD-TEST-18 | Eval pass rate and incident-to-eval time | p.35 | leading-metric | Tracked list in repo | F |
+| SD-TEST-19 | Regressions caught in CI versus found in production | p.35 | lagging-metric | Incident tracker | F |
