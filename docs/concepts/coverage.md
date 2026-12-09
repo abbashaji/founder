@@ -109,3 +109,76 @@ Every concept ID of the two catalogues, mapped to the one module that will own i
 | FP-SCALE-19 | scale | Integration depth map |
 | FP-SCALE-20 | scale | Audit artifact with switching-cost estimate |
 | FP-SCALE-21 | scale | Demo and docs cells |
+| SD-FRAME-01 | plan | Plan around human-speed stages, not coding |
+| SD-FRAME-02 | metrics | Waiting time between stages from git |
+| SD-FRAME-03 | plan | Stage map with owners and handoffs |
+| SD-FRAME-04 | test | Layered checks replace per-line review |
+| SD-FRAME-05 | metrics | Cycle-time view by stage |
+| SD-FRAME-06 | deploy | Risk-tiered review rules |
+| SD-FRAME-07 | design | Pre-approved policies encoded as files |
+| SD-FRAME-08 | test | Free scanners in CI ahead of human review |
+| SD-FRAME-09 | trace | Accepted artifacts trigger the next stage |
+| SD-FRAME-10 | kernel | Gates in CI instead of meetings |
+| SD-FRAME-11 | deploy | Owner approvals at gates |
+| SD-FRAME-12 | trace | Artifact chain in git |
+| SD-FRAME-13 | trace | Trace from intent to release |
+| SD-FRAME-14 | trace | Owner approval ledger |
+| SD-FRAME-15 | kernel | Uniform play template for modules |
+| SD-FRAME-16 | kernel | Module prerequisite graph |
+| SD-FRAME-17 | plan | Manual first, triggers later |
+| SD-FRAME-18 | trace | Source-of-truth declaration per artifact type |
+| SD-FRAME-19 | trace | Link IDs both ways as the minimum |
+| SD-PLAN-01 | plan | Intent artifact |
+| SD-PLAN-02 | plan | Three entry routes into one intake format |
+| SD-PLAN-03 | plan | Planning chat prompt asks scope, users, constraints |
+| SD-PLAN-04 | plan | Intent template plus validator |
+| SD-PLAN-05 | plan | Template and policy files; skills not assumed |
+| SD-PLAN-06 | kernel | Cell commit via the kit connector |
+| SD-PLAN-07 | plan | Intent folder in the product repo |
+| SD-PLAN-08 | plan | Owner review step before commit |
+| SD-PLAN-09 | plan | Git history as evidence of author and time |
+| SD-PLAN-10 | trace | Ledger entry plus status |
+| SD-PLAN-11 | metrics | Time to committed intent, derived from git |
+| SD-PLAN-12 | metrics | Accepted share and spec changes from git |
+| SD-DESIGN-01 | design | One spec-writing cell |
+| SD-DESIGN-02 | design | Policy files in the cell read list |
+| SD-DESIGN-03 | design | Spec artifact with concerns section |
+| SD-DESIGN-04 | gap | Design tool is beta and paid; free substitute is describing the mock in chat |
+| SD-DESIGN-05 | design | Spec prompt template |
+| SD-DESIGN-06 | design | Trigger prepares proposal; human starts chat |
+| SD-DESIGN-07 | design | Review checklist |
+| SD-DESIGN-08 | design | Concerns table with owner and answer |
+| SD-DESIGN-09 | trace | Paired files with trace links |
+| SD-DESIGN-10 | trace | Approval ledger |
+| SD-DESIGN-11 | design | Policy versions recorded in the spec |
+| SD-DESIGN-12 | metrics | Git timestamps intent to spec |
+| SD-DESIGN-13 | metrics | Spec commits after first plan commit |
+| SD-BUILD-01 | build | Plan before code inside each cell |
+| SD-BUILD-02 | build | Read-only planning step in the cell |
+| SD-BUILD-03 | build | Plan artifact |
+| SD-BUILD-04 | build | Plan review prompt |
+| SD-BUILD-05 | build | Self-sufficiency check |
+| SD-BUILD-06 | build | Validator compares plan and diff |
+| SD-BUILD-07 | build | Plan accepted before implementation cells |
+| SD-BUILD-08 | metrics | Attempts per cell from git |
+| SD-BUILD-09 | metrics | Heals and reopens from git |
+| SD-BUILD-10 | build | Cells already run unattended; no editor |
+| SD-BUILD-11 | build | Autonomy tiers per cell risk |
+| SD-BUILD-12 | build | Artifact-based review |
+| SD-BUILD-13 | build | Project rules file read by every cell |
+| SD-BUILD-14 | build | Short rules file |
+| SD-BUILD-15 | build | Rules changes reviewed like code |
+| SD-BUILD-16 | build | Size validator for the rules file |
+| SD-BUILD-17 | metrics | Repeated mistakes and first-merge time from git |
+| SD-BUILD-18 | build | Policy files with named owners |
+| SD-BUILD-19 | build | Policy-versus-rule test |
+| SD-BUILD-20 | build | Policy files in repo; trigger test cell |
+| SD-BUILD-21 | build | Validator behind each policy |
+| SD-BUILD-22 | metrics | Findings by policy from reviews |
+| SD-BUILD-23 | build | Gate path rules and secret scan in CI |
+| SD-BUILD-24 | build | Cheap validators per cell |
+| SD-BUILD-25 | capacity | Parallel cells run by different teammates |
+| SD-BUILD-26 | test | Reviewer and verifier cells |
+| SD-BUILD-27 | capacity | Concurrency bounded by reviewers |
+| SD-BUILD-28 | metrics | Cell concurrency against rework |
+| SD-BUILD-29 | metrics | Merged cells per person |
