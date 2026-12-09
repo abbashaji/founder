@@ -106,3 +106,44 @@ Severity: **A** = the two ADRs cannot both be accepted as written. **B** = needs
 Checked by reading the two texts side by side for shared topics; not machine-verified. Soft overlaps are in Gaps and Terms.
 P-001/P-007, P-001/P-008, P-001/P-009, P-002/P-008, P-002/P-009, P-002/P-010, P-003/P-004, P-003/P-005, P-003/P-007, P-003/P-008, P-004/P-006, P-004/P-007, P-004/P-008, P-004/P-009, P-004/P-010, P-004/P-011, P-005/P-007, P-005/P-008, P-005/P-009, P-005/P-010, P-006/P-007, P-006/P-008, P-006/P-009, P-006/P-010, P-007/P-008, P-007/P-009, P-007/P-010, P-007/P-011, P-008/P-009, P-008/P-010, P-008/P-011, P-009/P-011.
 Pairs named in C-1 to C-16 are not repeated here (P-001/P-006 and P-002/P-011 appear only inside C-2 and C-3).
+
+## Gaps
+
+### Questions no ADR answers
+- **G-1 Where the ledger lives.** P-011 names `docs/approvals.md` but not the repo. The founder repo accepts ADRs through `docs/decisions.md` (glossary: ADR); product repos need artifact and stage approvals. No ADR says whether both repos have a ledger, or how `docs/decisions.md` and P-001's `DEC` decision-record type relate.
+- **G-2 How the current stage is derived.** P-002 derives it from the ledger; P-011 only has `stage:<name>` exit lines. Nothing says what the stage is before the first exit line, or after a regression.
+- **G-3 Who commits what.** P-004 has an Action write `triggers/<key>.md` on main, P-011 has the owner make "direct commits to main", P-006 has a workflow open a PR. The matrix note on SD-DEPLOY-32 says cells arrive "through branch protection". Whether an Action or the owner may push to main, and which `produced_by` value such commits carry, is not stated or verified.
+- **G-4 Validator bootstrap and vendoring.** P-003 protects validator paths so "a path cells never write" holds, yet expects a cell to change a validator. The first validators of each module therefore need a stated route. P-006's sync PR changes vendored validators without being a cell, so neither P-003 rule 7 (contract tests) nor P-010 (review of validators, a risky path) applies to it.
+- **G-5 Version vocabulary.** Five version ideas coexist: P-001 `schema_version`, P-002 type `major` and module `version`, P-006 `contract_version` and repo tag. Their relation is undefined.
+- **G-6 Cell templates.** P-002 lists `templates` by path, P-006 says a template is "an inert file with parameters" that the owner or Steward instantiates with `publish_plan` and that the cell records as `template: module@version`. No ADR defines the template format, parameter substitution, or whether the engine's cell YAML accepts that extra key (unverified).
+- **G-7 Product data into git.** P-002 metrics allow `source: product`, P-004 detectors compare metrics to bands. No ADR says who commits product data, in which artifact type (`MET`?), or how it avoids the CI no-network rule (P-003 rule 5).
+- **G-8 Stage-gate integration.** P-005's criteria hold evidence paths and a named validator. They have no place for P-008's stage-gate review of pseudonymisation and deletion, for P-010's review validator ("before a stage-gate approval"), or for P-009's per-class validators. P-010 also relies on a "stage-gate pack" that no ADR defines.
+- **G-9 Knowledge classes versus the type registry.** P-009 defines six classes (research, interview note, synthesis, spec, scope, plan). P-001 has 14 types. Research, synthesis and plan have no code; HYP, ASM, EVD, MPL, DEC, REV, REL, INC, MET and RSK have no acceptance rules in any ADR.
+- **G-10 Privacy checks outside the public repo.** P-008's pattern validator runs on the public repo, but pseudonymised interview notes live only in private product repos (P-008 class B). P-009 adds its own regex for notes. No ADR installs a check in product repos or says who. Free text in the ledger `note`, in `triggers/*.md` and in issues is not classified by P-008.
+- **G-11 Degrade mode versus detectors.** P-007 red mode will "pause non-urgent scheduled jobs". Nothing classifies P-004's daily detectors or P-009's weekly link job as urgent or not.
+- **G-12 Shared platform facts.** P-001, P-010 and P-011 depend on CI checkout depth; P-010 also on whether git keeps the launcher's `who`; P-003 and P-006 on what `blueprint.yaml` accepts (globs, module keys). All are open points in separate ADRs, none verified.
+- **G-13 Owner workload.** The ADRs add recurring owner duties: ledger commits (P-011), installing workflows under `.github/**` (P-004, P-006, P-003), tagging and dispatching releases (P-006), editing `blueprint.yaml` (P-003, P-006), installing `acceptance/review/` (P-010), reading diffs for weak reviews (P-010), pasting dashboard figures and re-checking limits every 90 days (P-007), protecting the identity map and rotating keys (P-008). No ADR adds these up or says what yields when the owner is unavailable (H-6).
+- **G-14 Capacity as data.** P-007 says each teammate "states when they can run chats" but no artifact, type or module rule records it, although FP-FRAME-10, SD-BUILD-25 and SD-BUILD-27 are assigned to capacity.
+
+### Concept IDs cited incorrectly (against coverage.md notes)
+IDs exist in every case below; the description attached to them does not match the matrix note.
+- P-006: "the release rules of SD-DEPLOY-01". Matrix: SD-DEPLOY-01 is "Independent reviewer cells"; the release workflow concept is SD-DEPLOY-17.
+- P-011: "the build gate and the release step (for example SD-DEPLOY-01)". Same mismatch. P-011 notes it was not given the matrix.
+- P-008: "SD-BUILD-01 style project rules". Matrix: SD-BUILD-01 is "Plan before code inside each cell"; project rules are SD-BUILD-13.
+- P-009: the asymmetry check "catalogued as FP-IDEA-01". Matrix: FP-IDEA-01 is the build gate; FP-IDEA-25 is "Asymmetry check plus independent review" (owned by redteam), FP-IDEA-09 the disconfirming-evidence section. P-009 asks for exactly this correction.
+- P-008: "FP-IDEA-01 style interviews". Interview concepts are FP-IDEA-04 and FP-IDEA-23.
+- P-001: "FP-IDEA-01 (problem hypotheses before building)" is closer to FP-IDEA-03 (hypothesis artifact); P-005 uses FP-IDEA-01 correctly.
+- P-004 and P-005: SD-MAINTAIN-01 is "Replace waiting with triggers"; detection scripts, baselines and bands are SD-MAINTAIN-05, -07 and -08.
+- Confirmed against the matrix: SD-PLAN-01 (P-001), SD-TEST-01 (P-003), FP-FRAME-08, FP-FRAME-09 and FP-FRAME-10 (P-007, P-002), SD-DEPLOY-01, -05, -07, -10, FP-MVP-15, SD-TEST-09, SD-BUILD-27, FP-IDEA-10, FP-MVP-19, FP-SCALE-05 (P-010).
+
+### Concepts in the coverage matrix that no ADR or planned module can realise as the matrix stands
+- **Needs a kernel or panel change that D-007 defers to phase 4:**
+  - FP-FRAME-09 is owned by `kernel`; P-002 and P-006 realise it in product files instead (P-002 open point).
+  - FP-FRAME-03, FP-LAUNCH-08, FP-SCALE-01, SD-FRAME-05 and SD-MAINTAIN-13 are views or queues in the founder view. P-002 says "no panel rendering is promised before an additive kernel hook (D-007)", so only the data can exist.
+  - SD-FRAME-15 (uniform play template) and SD-FRAME-16 (module prerequisite graph) are kernel-owned and no ADR provides either; P-002's `consumes`, `produces` and `requires` could feed a graph but no tool is specified.
+- **Mechanism undefined by any ADR (module briefs may answer):**
+  - FP-MVP-10, SD-FRAME-08 and SD-BUILD-23 (free scanners and secret scan in CI) sit against P-003's choice of standard-library validators with no install step.
+  - SD-DEPLOY-13, -17, -34, -35, -36 (human-triggered release, staging rehearsal) are only touched by P-010's "release workflow".
+  - SD-DEPLOY-14 (gate register), SD-DEPLOY-16 (validator messages name the approval route; P-003's output format has no such field), SD-DEPLOY-25 and -26 (connector allowlist, kit version marker; P-006 versions founder, not the kit).
+  - SD-TEST-14 and SD-TEST-13 to -18 (human-run evals, task corpus) have no corpus or result format.
+  - FP-IDEA-26 and SD-DEPLOY-30 name free substitutes that no ADR describes.
