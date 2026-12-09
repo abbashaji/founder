@@ -5,7 +5,7 @@ Accepted decisions of the `founder` project. Owner-only file (protected by the k
 ## D-001 Three repo kinds
 Status: accepted. Date: 2026-12-09. Supersedes: none.
 `abbashaji/panel` stays the untouched engine; `abbashaji/founder` (this repo, public) holds contracts, modules, validators and docs; each product gets its own private repo.
-Why: the engine must stay stable while it builds founder; a public repo gets free CI and code scanning; product repos hold personal data and strategy and must be private.
+Why: the engine must stay stable while it builds founder; a public repo keeps CI minutes free (verify current limits) provided an Actions policy allows pull_request_target for the merge gate and restricts who may trigger workflows (see docs/owner/owner-steps.md step 7); product repos hold personal data and strategy and must be private.
 
 ## D-002 Two loops, not one chain
 Status: accepted. Date: 2026-12-09. Supersedes: none.
